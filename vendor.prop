@@ -4,3 +4,8 @@ vendor.camera.remapid=0 1 20 21 61
 # Fingerprint
 persist.vendor.fingerprint.type=udfps_optical
 persist.vendor.fingerprint.sensor_location=360|1423|67
+
+# Touchscreen gesture sensors
+ro.vendor.sensors.xiaomi.touch_device=tp_dev
+ro.vendor.sensors.xiaomi.single_tap=true
+ro.vendor.sensors.xiaomi.udfps=true
