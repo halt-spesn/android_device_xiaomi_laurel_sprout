@@ -218,4 +218,9 @@
     <string name="config_dozeTapSensorType" translatable="false">org.lineageos.sensor.single_tap</string>
     <string name="config_dozeUdfpsLongPressSensorType" translatable="false">org.lineageos.sensor.udfps</string>
 
+    <!-- Ambient AOD: show the lock screen wallpaper on always-on display.
+         Enables the "Show lock screen wallpaper" toggle under
+         Settings > Display > Always-on display. -->
+    <bool name="config_dozeSupportsAodWallpaper">true</bool>
+
 </resources>
