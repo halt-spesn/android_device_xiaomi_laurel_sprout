@@ -111,20 +111,9 @@ class LaurelSproutUdfpsHandler : public UdfpsHandler {
     }
 
     void onAcquired(int32_t result, int32_t vendorCode) {
-        if (static_cast<AcquiredInfo>(result) == AcquiredInfo::VENDOR) {
-            if (vendorCode == 22) {
-                /*
-                 * vendorCode = 22 onFingerDown
-                 */
-                mDevice->extCmd(mDevice, COMMAND_NIT, PARAM_NIT_FOD);
-                set(kFodStatusPath, 1);
-            } else if (vendorCode == 23) {
-                /*
-                 * vendorCode = 23 onFingerUp
-                 */
-                mDevice->extCmd(mDevice, COMMAND_NIT, PARAM_NIT_NONE);
-                set(kFodStatusPath, 0);
-            }
+        // Only the panel's fod_ui event can signal that the spot is ready.
+        if (static_cast<AcquiredInfo>(result) == AcquiredInfo::VENDOR && vendorCode == 23) {
+            finishAuthentication();
         }
     }
 
